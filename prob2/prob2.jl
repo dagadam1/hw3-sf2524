@@ -12,6 +12,7 @@ function hessenberg_red(A)
         z = x
         z[1] -= alpha
         u = z / norm(z)
+
         A[(k+1):n, k:n] = A[(k+1):n, k:n] - 2 * u * (u' * A[(k+1):n, k:n])
         A[1:n, (k+1):n] = A[1:n, (k+1):n] - 2 * (A[1:n, (k+1):n] * u) * u'
     end
@@ -26,8 +27,8 @@ hessenberg_red(rand(4, 4));
 m = [10, 100, 200, 300, 400]
 
 
-for n in m
-    A = alpha_example(1, n)
+for i in m
+    A = alpha_example(1, i)
     H1, time1 = naive_hessenberg_red(A)
     H2, time2 = hessenberg_red(A)
     println(time1, " ", time2)
