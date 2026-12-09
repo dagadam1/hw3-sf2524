@@ -28,3 +28,6 @@ function schur_parlett(A, f)
     return F, time
 end
 
+#= A=rand(5,5)
+f=z->sin(z)
+F=schu =#
