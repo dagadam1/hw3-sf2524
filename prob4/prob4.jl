@@ -20,6 +20,6 @@ for ε ∈ ε_list
   push!(norms, opnorm(fA-F))
 end
 
-plot(ε_list, norms, xlabel="ε", ylabel=L"$||f(A)-F||$", xscale=:log10, yscale=:log10, ylims=(10e-15,1))
+plot(ε_list, norms, xlabel="ε", legend=:none, ylabel=L"$||f(A)-F||$", xscale=:log10, yscale=:log10, ylims=(10e-15,1))
 
 savefig("plot")
